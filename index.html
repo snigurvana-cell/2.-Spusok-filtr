@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Склад комп'ютерної техніки</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background-color: #f9f9f9;
+    }
+    h1 {
+      text-align: center;
+    }
+    input {
+      padding: 8px;
+      width: 200px;
+      margin-right: 10px;
+    }
+    button {
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background-color: #e0e0e0;
+    }
+    tr:hover {
+      background-color: #f1f1f1;
+    }
+  </style>
+</head>
+<body>
+  <h1>Склад комп'ютерної техніки</h1>
+
+  <div style="text-align: center;">
+    <input type="text" id="searchInput" placeholder="Введіть текст або число...">
+    <button id="searchBtn">Пошук</button>
+  </div>
+
+  <table id="techTable">
+    <thead>
+      <tr>
+        <th>Назва (модель)</th>
+        <th>Кількість</th>
+        <th>Ціна</th>
+        <th>Рік випуску</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Lenovo IdeaPad 3</td>
+        <td>12</td>
+        <td>18000</td>
+        <td>2022</td>
+      </tr>
+      <tr>
+        <td>ASUS TUF Gaming</td>
+        <td>8</td>
+        <td>32000</td>
+        <td>2023</td>
+      </tr>
+      <tr>
+        <td>Dell Inspiron 15</td>
+        <td>5</td>
+        <td>25000</td>
+        <td>2021</td>
+      </tr>
+      <tr>
+        <td>HP Pavilion</td>
+        <td>10</td>
+        <td>21000</td>
+        <td>2022</td>
+      </tr>
+      <tr>
+        <td>Acer Aspire 5</td>
+        <td>15</td>
+        <td>17000</td>
+        <td>2020</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <script>
+    const searchBtn = document.getElementById('searchBtn');
+    const searchInput = document.getElementById('searchInput');
+    const table = document.getElementById('techTable');
+    const rows = table.getElementsByTagName('tr');
+
+    searchBtn.addEventListener('click', () => {
+      const filter = searchInput.value.trim().toLowerCase();
+      const isNumber = !isNaN(filter) && filter !== "";
+
+      for (let i = 1; i < rows.length; i++) {
+        const cells = rows[i].getElementsByTagName('td');
+        let match = false;
+
+        if (isNumber) {
+          for (let j = 1; j < cells.length; j++) {
+            if (cells[j].textContent.toLowerCase().includes(filter)) {
+              match = true;
+              break;
+            }
+          }
+        } else {
+          if (cells[0].textContent.toLowerCase().includes(filter)) {
+            match = true;
+          }
+        }
+
+        rows[i].style.display = match ? "" : "none";
+      }
+    });
+  </script>
+</body>
+</html>
